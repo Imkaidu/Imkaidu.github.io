@@ -8,6 +8,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+/* Colour theme: Auto (follow the system), Light or Dark. Same behaviour and storage key as imkaidu.net's js/theme.js,
+   so one choice applies across the site. Runs in <head> so the saved choice is applied before first paint. */
+(function(){
+  var KEY="theme", root=document.documentElement;
+  function stored(){ try{ var v=localStorage.getItem(KEY); return v==="light"||v==="dark"?v:"auto"; }catch(e){ return "auto"; } }
+  function apply(t){ if(t==="light"||t==="dark") root.setAttribute("data-theme",t); else root.removeAttribute("data-theme"); }
+  apply(stored());
+  document.addEventListener("DOMContentLoaded",function(){
+    var s=document.getElementById("theme-select"); if(!s) return;
+    s.value=stored();
+    s.addEventListener("change",function(){
+      try{ if(s.value==="auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY,s.value); }catch(e){}
+      apply(s.value);
+    });
+  });
+})();
+</script>
 <style>
 /* Layout idea: one narrow column of summary first (tiles, source bars, key variables), then a full-width variable explorer. */
 :root{
@@ -90,12 +108,23 @@ input.ctl{flex:1 1 220px}
 .card h3{font-size:14px;font-weight:600;margin:20px 0 10px}
 @media (max-width:560px){.gloss{grid-template-columns:minmax(0,1fr);gap:2px}.gloss dd{margin-bottom:8px}}
 @media (max-width:560px){#key th:first-child,#key td:first-child{white-space:normal;min-width:130px;max-width:140px}td.name{max-width:140px}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.top h1{min-width:0}
+#theme-select{flex:none;font-size:13px;padding:5px 8px}
+@media (max-width:560px){.top{flex-direction:column-reverse;gap:6px}#theme-select{align-self:flex-end}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>China Listed-Company Panel Statistics</h1>
+    <div class="top">
+      <h1>China Listed-Company Panel Statistics</h1>
+      <select class="ctl" id="theme-select" aria-label="Colour theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </div>
     <p class="sub" id="sub"></p>
   </header>
   <section class="tiles" id="tiles" aria-label="Panel size"></section>
