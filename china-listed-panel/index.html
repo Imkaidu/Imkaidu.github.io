@@ -245,7 +245,7 @@ const fv = (r,x) => YEAR_VARS.has(r.name) && typeof x==="number" ? (Number.isInt
 const med = a => { const s=[...a].sort((x,y)=>x-y), m=s.length>>1; return s.length%2?s[m]:(s[m-1]+s[m])/2; };
 
 // tiles and subtitle
-$("sub").textContent = `Firm-year panel keyed on stock code and year, built from six purchased databases (C3 financials, patent detail, M33 patents, M27 supply chain, J94 export-control flag, F118 location). Built ${META.built}.`;
+$("sub").textContent = `A firm-by-year dataset of Chinese A-share listed companies, ${META.y0}–${META.y1}, linking each firm's financial statements to its patents, main suppliers and customers, US export-control status and registered location. Use this page to check which variables are available, how complete they are and how their values are distributed before using them in research. It shows summary statistics only, not the underlying records, and coverage differs by source and year. Compiled from six commercial databases; page updated ${new Date(META.built+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}.`;
 [[int(META.rows),"firm-years"],[int(META.firms),"firms"],[META.y0+"–"+META.y1,"years"],[int(R.length),"variables"],[int(R.filter(r=>r.source==="C3").length),"C3 financial variables"]]
   .forEach(([v,l])=>$("tiles").append(el("div",{class:"tile"},[el("div",{class:"v",text:v}),el("div",{class:"l",text:l})])));
 
