@@ -79,6 +79,12 @@ input.ctl{flex:1 1 220px}
 .notes{margin:0;padding-left:18px;color:var(--ink)}
 .notes li{margin:4px 0}
 .count{color:var(--muted);font-size:13px}
+.gloss{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 16px;margin:0;font-size:13.5px}
+.gloss dt{font-weight:600}
+.gloss dd{margin:0}
+.gloss code{font-family:var(--font-mono);font-size:12.5px}
+.card h3{font-size:14px;font-weight:600;margin:20px 0 10px}
+@media (max-width:560px){.gloss{grid-template-columns:minmax(0,1fr);gap:2px}.gloss dd{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -88,6 +94,48 @@ input.ctl{flex:1 1 220px}
     <p class="sub" id="sub"></p>
   </header>
   <section class="tiles" id="tiles" aria-label="Panel size"></section>
+
+  <section class="card">
+    <h2>Sources and abbreviations</h2>
+    <p class="hint">C3, M33, M27, J94 and F118 are the data supplier's catalogue codes for the datasets; the letters and numbers carry no meaning of their own.</p>
+    <dl class="gloss">
+      <dt>C3</dt><dd>Annual financial data for A-share listed companies (balance sheet, income statement, cash flow and financial ratios), 1990–2025. Its variable names are in Chinese.</dd>
+      <dt>Patent detail</dt><dd>Individual patent records of listed companies and related firms, summed here to firm-years.</dd>
+      <dt>M33</dt><dd>Firm-year counts of patent applications and grants, 2000–2025, from China's National Intellectual Property Administration.</dd>
+      <dt>M27</dt><dd>Each firm's top five suppliers and top five customers, and the geographic distance to them, 2001–2025.</dd>
+      <dt>J94</dt><dd>Whether the firm is on the Entity List, the export-control list of the US Bureau of Industry and Security (BIS), 2010–2023.</dd>
+      <dt>F118</dt><dd>Province and city of the firm's registered address, with listing and delisting dates.</dd>
+    </dl>
+    <h3>Other source labels</h3>
+    <dl class="gloss">
+      <dt>key</dt><dd>The two identifiers of a row: stock code (<code>stkcd</code>) and year.</dd>
+      <dt>derived flag</dt><dd>Yes/no indicators created when the panel was built, for filtering rows.</dd>
+      <dt>C3 (derived)</dt><dd>A variable computed from C3.</dd>
+      <dt>M33 source (group)</dt><dd>M33 totals for the corporate group: the listed firm with its subsidiaries and affiliates.</dd>
+      <dt>M33 source (self)</dt><dd>M33 total for the listed company alone.</dd>
+    </dl>
+    <h3>Variable names</h3>
+    <dl class="gloss">
+      <dt><code>pd_</code></dt><dd>From patent detail.</dd>
+      <dt><code>m33_</code>, <code>m33g_</code>, <code>m33src_self_</code></dt><dd>From M33: main firm-year file, group totals, listed company alone.</dd>
+      <dt><code>sup_</code>, <code>cus_</code>, <code>dist_</code></dt><dd>From M27: suppliers, customers, distance checks.</dd>
+      <dt><code>j94_</code>, <code>f118_</code></dt><dd>From J94 and F118.</dd>
+      <dt><code>flag_</code>, <code>in_</code></dt><dd>Warning or status flag; whether the firm or firm-year appears in a source.</dd>
+      <dt><code>app</code>, <code>grant</code></dt><dd>Patent applications; patents granted.</dd>
+      <dt><code>inv</code>, <code>ut</code>, <code>des</code></dt><dd>Invention, utility model and design patents.</dd>
+      <dt><code>ind</code>, <code>jnt</code></dt><dd>Filed or held independently; jointly with others.</dd>
+      <dt><code>hhi</code></dt><dd>Herfindahl–Hirschman index, a measure of concentration, computed over the top five.</dd>
+      <dt><code>ipc</code></dt><dd>International Patent Classification.</dd>
+    </dl>
+    <h3>Terms</h3>
+    <dl class="gloss">
+      <dt>A-share</dt><dd>Shares of mainland Chinese companies traded in yuan on mainland exchanges.</dd>
+      <dt>ST / PT</dt><dd>“Special treatment” and “particular transfer”: exchange labels for firms in financial or other trouble. <code>exstpt</code> means these firms are excluded; <code>exfin</code> means financial firms are excluded.</dd>
+      <dt>N, Obs</dt><dd>Number of firm-years with a value.</dd>
+      <dt>SD</dt><dd>Standard deviation.</dd>
+      <dt>p1, p25, p75, p99</dt><dd>The 1st, 25th, 75th and 99th percentiles.</dd>
+    </dl>
+  </section>
 
   <section class="two">
     <div class="card"><h2>Variables by source</h2><p class="hint">Bar length is the number of variables. Firm and year counts are medians across the source's variables.</p><div class="bars" id="bars"></div></div>
